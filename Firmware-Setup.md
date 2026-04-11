@@ -5,7 +5,8 @@ DryDock provides a built-in firmware generator that produces a ready-to-compile 
 There are 2 ways to flash your ESP32
 1. Arduino IDE
 
-[Jump To IDE](Required Arduino Libraries)
+[Jump To IDE](https://github.com/ItzEarthy/DryDock/wiki/Firmware-Setup/_edit#required-arduino-libraries)
+
 2. Built-in Builder and Flasher
 
 [Jump to Builder](https://github.com/ItzEarthy/DryDock/wiki/Firmware-Setup#flashing-without-the-arduino-ide)
