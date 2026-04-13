@@ -30,13 +30,13 @@ The ESP32 reports all of this data over Wi-Fi to a **Python/Flask backend** runn
 
 | Page | Description |
 |---|---|
-| [Hardware Setup](Hardware-Setup) | Bill of materials, wiring diagrams, and pin assignments |
-| [Software Installation](Software-Installation) | Installing the backend on a Raspberry Pi |
-| [Firmware Setup](Firmware-Setup) | Generating and flashing the ESP32 firmware |
-| [Configuration](Configuration) | Environment variables, settings page, and Spoolman integration |
-| [Using DryDock](Using-DryDock) | Dashboard walkthrough, spool scanning workflow, and calibration |
-| [API Reference](API-Reference) | Complete REST API documentation |
-| [Troubleshooting](Troubleshooting) | Solutions to common problems |
+| [Hardware Setup](2. Hardware-Setup) | Bill of materials, wiring diagrams, and pin assignments |
+| [Software Installation](3. Software-Installation) | Installing the backend on a Raspberry Pi |
+| [Firmware Setup](4. Firmware-Setup) | Generating and flashing the ESP32 firmware |
+| [Configuration](5. Configuration) | Environment variables, settings page, and Spoolman integration |
+| [Using DryDock](6. Using-DryDock) | Dashboard walkthrough, spool scanning workflow, and calibration |
+| [API Reference](7. API-Reference) | Complete REST API documentation |
+| [Troubleshooting](8. Troubleshooting) | Solutions to common problems |
 
 ## Quick Start Summary
 
