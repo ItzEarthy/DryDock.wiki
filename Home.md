@@ -2,47 +2,55 @@
 
 Welcome to the official DryDock documentation. This wiki covers everything you need to know to build, install, configure, and use the DryDock filament storage and inventory system.
 
-## What is DryDock?
+---
 
-DryDock is an open-source smart filament management system for 3D printing. It combines a physical hardware unit with a web-based dashboard to give you real-time insight into the condition of your filament and dry storage environment.
+## Overview
 
-The system uses an **ESP32 microcontroller** to continuously read data from three types of sensors:
+DryDock is an open-source smart filament management system for 3D printing. It combines a physical hardware unit with a web-based dashboard to provide real-time insight into the condition of your filament and dry storage environment.
 
-- A **NAU7802 24-bit ADC** connected to a load cell, which weighs filament spools with precision.
-- Two **AM2320 temperature and humidity sensors** - one placed inside the dry box and one measuring ambient room conditions. The difference between these two readings tells you whether your desiccant (silica gel) is still effective.
-- An **MFRC522 RFID reader** that scans NFC tags attached to your spools, allowing the system to identify exactly which spool is being weighed.
+### Hardware Architecture
+The system relies on an **ESP32 microcontroller** to continuously process data from three integrated sensors:
+* **NAU7802 24-bit ADC & Load Cell:** Weighs filament spools with high precision.
+* **AM2320 Temperature & Humidity Sensors (x2):** Monitors conditions inside the dry box versus the ambient room environment. The differential indicates the remaining effectiveness of the desiccant.
+* **MFRC522 RFID Reader:** Scans NFC tags attached to spools for precise, automated identification.
 
-The ESP32 reports all of this data over Wi-Fi to a **Python/Flask backend** running on a Raspberry Pi (or any Linux host on the same network). The backend stores the data, provides the dashboard, and integrates with **Spoolman** to keep your filament inventory automatically up to date.
+### Software Architecture
+The ESP32 transmits data over Wi-Fi to a **Python/Flask backend**, typically hosted on a Raspberry Pi or another network-accessible Linux machine. This backend logs the data, serves the web dashboard, and integrates seamlessly with **Spoolman** to keep your filament inventory automatically updated.
+
+---
 
 ## Key Features
 
-- **Differential Humidity Monitoring:** Compares inside and outside humidity to determine desiccant health. Alerts you when the humidity delta drops below your configured threshold.
-- **Automatic Spool Weighing:** Uses a high-resolution 24-bit ADC and a 5 kg load cell to measure remaining filament weight.
-- **RFID Spool Identification:** Tap an NFC-tagged spool to the reader and the system knows exactly which spool it is weighing.
-- **Spoolman Integration:** Automatically updates remaining filament weight in your Spoolman database after each scan and weigh cycle.
-- **Historical Charts:** The dashboard stores and displays sensor history for the last hour, 24 hours, or 7 days.
-- **Scale Calibration:** A built-in calibration wizard guides you through taring the scale and computing a calibration multiplier using a known reference weight.
-- **Automated Backups:** The SQLite database is backed up on a configurable schedule.
-- **Log Retention:** Sensor logs are automatically pruned after a configurable number of days to prevent the database from growing indefinitely.
-- **Firmware Generator:** The web UI generates a ready-to-flash `.ino` firmware file with your Wi-Fi credentials and server address injected automatically.
+* **Differential Humidity Monitoring:** Compares internal and external humidity to assess desiccant health, triggering alerts when the differential drops below your defined threshold.
+* **Automatic Spool Weighing:** Utilizes a high-resolution 24-bit ADC and a 5kg load cell for accurate remaining filament calculations.
+* **RFID Spool Identification:** Tap an NFC-tagged spool to automatically link the physical weight to the correct digital profile.
+* **Spoolman Integration:** Pushes weight updates directly to your Spoolman database after every scan cycle.
+* **Historical Analytics:** Visualizes sensor data trends over the last hour, 24 hours, or 7 days.
+* **Guided Calibration:** Features a built-in UI wizard for taring the scale and calculating multipliers using a known reference weight.
+* **Automated Maintenance:** Includes scheduled SQLite database backups and automatic sensor log pruning to maintain performance.
+* **Firmware Generator:** Automatically compiles a `.ino` firmware file pre-configured with your Wi-Fi credentials and server address directly from the web UI.
 
-## Wiki Pages
+---
 
-| Page | Description |
-|---|---|
-| [Hardware Setup](2.-Hardware-Setup) | Bill of materials, wiring diagrams, and pin assignments |
-| [Software Installation](3.-Software-Installation) | Installing the backend on a Raspberry Pi |
-| [Firmware Setup](4.-Firmware-Setup) | Generating and flashing the ESP32 firmware |
-| [Configuration](5.-Configuration) | Environment variables, settings page, and Spoolman integration |
-| [Using DryDock](6.-Using-DryDock) | Dashboard walkthrough, spool scanning workflow, and calibration |
-| [API Reference](7.-API-Reference) | Complete REST API documentation |
-| [Troubleshooting](8.-Troubleshooting) | Solutions to common problems |
+## Documentation Directory
 
-## Quick Start Summary
+| Section | Description |
+| :--- | :--- |
+| [Hardware Setup](2.-Hardware-Setup) | Bill of materials, wiring diagrams, and pin assignments. |
+| [Software Installation](3.-Software-Installation) | Guide to installing the Python backend on a Linux host. |
+| [Firmware Setup](4.-Firmware-Setup) | Generating and flashing the ESP32 microcontroller. |
+| [Configuration](5.-Configuration) | Environment variables, system settings, and Spoolman API setup. |
+| [Using DryDock](6.-Using-DryDock) | Dashboard navigation, spool scanning workflows, and scale calibration. |
+| [API Reference](7.-API-Reference) | Complete documentation for the REST API endpoints. |
+| [Troubleshooting](8.-Troubleshooting) | Common issues, diagnostic steps, and solutions. |
 
-1. Assemble the hardware following the [Hardware Setup](2.-Hardware-Setup) guide.
-2. Clone the repository onto your Raspberry Pi and run `install.sh` as described in [Software Installation](3.-Software-Installation).
-3. Open the dashboard in a browser and use the built-in firmware generator to create your `DryDock.ino` file.
-4. Flash the firmware to your ESP32 as described in [Firmware Setup](4.-Firmware-Setup).
-5. Calibrate the scale using the Calibration section of the dashboard.
-6. Start scanning spools.
+---
+
+## Quick Start Guide
+
+1. **Assemble Hardware:** Follow the [Hardware Setup](2.-Hardware-Setup) guide to wire the sensors to the ESP32.
+2. **Deploy Backend:** Clone the repository to your host and execute `install.sh` per the [Software Installation](3.-Software-Installation) instructions.
+3. **Generate Firmware:** Access the web dashboard to input your network details and generate your custom `DryDock.ino` file.
+4. **Flash ESP32:** Upload the generated firmware to your microcontroller using the [Firmware Setup](4.-Firmware-Setup) guide.
+5. **Calibrate:** Navigate to the Calibration tab in the dashboard to tare your scale and set the reference weight.
+6. **Initialize:** Tag your spools and begin scanning.
